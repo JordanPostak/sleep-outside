@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sleep Outside | Home</title>
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/med.css" />
+    <link rel="stylesheet" href="./css/large.css" />
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <header class="divider" id="main-header"></header>
+    <section class="alert-list">
+      <!-- Alerts will be dynamically added here -->
+    </section>
+    <ul class="breadcrumbs">
+      <li><a href="#">Home</a></li>
+    </ul>
+    <br />
+    <main class="divider">
+      <div class="hero">
+        <img
+          src="/images/banner-sm.jpg"
+          srcset="/images/banner-sm.jpg 500w, /images/banner.jpg"
+          alt="image of a high mountain lake"
+        />
+        <div class="logo logo--square">
+          <img src="/images/noun_Tent_2517.svg" alt="tent image for logo" />
+          <div>Sleep<span class="highlight">Outside</span></div>
+        </div>
+      </div>
+      <section class="mission">
+        <div class="statement">
+          <p>We spend too much time these days indoors...sitting usually.</p>
+          <p>No wonder we are a mess!</p>
+          <p>
+            What we really need is to get outside...in fact SLEEP outside. Our
+            mission is to provide you with everything you need to do this
+            comfortably at an affordable price.
+          </p>
+        </div>
+        <div id="category-grid">
+          <a href="/product-list/?category=tents" title="Tents Category link"
+            ><img
+              src="/images/noun_Tent_3544767.svg"
+              alt="Tents Logo"
+            />Tents</a
+          >
+          <a
+            href="/product-list/?category=sleeping-bags"
+            title="Sleeping Bags Category link"
+            ><img
+              src="/images/noun_Sleeping Bag_3544775.svg"
+              alt="Sleeping Bags Logo"
+            />Sleeping Bags</a
+          >
+          <a
+            href="/product-list/?category=backpacks"
+            title="Backpacks Category link"
+            ><img
+              src="/images/noun_carrier bag_3544771.svg"
+              alt="Backpack Logo"
+            />Backpacks</a
+          >
+          <a
+            id="hammock"
+            href="/product-list/?category=hammocks"
+            title="Hammock Category link"
+            ><img
+              src="/images/noun_Hammock_791143.svg"
+              alt="Hammock Logo"
+            />Hammocks</a
+          >
+        </div>
+      </section>
+      <section class="newsletter-signup">
+        <h2>Subscribe to Our Newsletter</h2>
+        <form action="subscribe.php" method="POST">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Your email address"
+            required
+          />
+          <button type="submit">Subscribe</button>
+        </form>
+      </section>
+      <section class="products">
+        <h2>Top Products</h2>
+        <div class="search-products">
+          <label>Search:</label>
+          <input type="text" placeholder="enter a brand or product name!" />
+        </div>
+        <ul class="product-list"></ul>
+      </section>
+      <div id="myModal" class="modal">
+        
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2 class="slp-outside">Welcome to Sleep Outside!</h2>
+          <p class="outside">
+            Sign up now and get a chance to win amazing prizes! <br />
+            Be part of our community to access exclusive content, special
+            offers, and the latest updates.
+          </p>
+          <button type="submit" id="registerButton">Register Now</button>
+        </div>
+      </div>
+    </main>
+
+    <div class="wishList">
+
+    </div>
+    
+    <footer id="main-footer"></footer>
+  </body>
+  <script src="js/cartCount.js" type="module"></script>
+</html>

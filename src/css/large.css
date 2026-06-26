@@ -1,0 +1,134 @@
+@media only screen and (min-width: 1020px) {
+  :root {
+    --font-body: Arial, Helvetica, sans-serif;
+    --font-headline: Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    --primary-color: #f0a868;
+    --secondary-color: #525b0f;
+    --tertiary-color: #a4b8c4;
+    --light-grey: #d0d0d0;
+    --dark-grey: #303030;
+    --orange: rgb(255, 149, 0);
+    --font-base: 18px;
+    --small-font: 0.8em;
+    --large-font: 1.2em;
+  }
+
+
+  .mission {
+    font-size: 1.3em;
+    max-width: 800px;
+  }
+
+  .breadcrumbs li a {
+    padding: 0 40px 10px 0;
+  }
+
+  .modal-content {
+    width: 30%;
+  }
+
+  .newsletter-signup {
+    width: 55%;
+  }
+
+  .cart-card {
+    font-size: inherit;
+    grid-template-columns: 30% 30vw 15%;
+  }
+
+  .slp-outside {
+    font-size: 1.6em;
+  }
+
+  .close {
+    right: 31.7%;
+    top: 23%;
+    padding-left: 0.3em;
+    width: 3%;
+  }
+
+
+  #category-grid {
+    margin-bottom: 1em;
+  }
+
+  #checkout-form {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto auto;
+  }
+
+    .close {
+        right: 33%;
+        top: 23%;
+        font-size: 2.1em;
+        padding: .3em;
+        width: 1.7em;
+        height: auto;
+    }
+  
+    #category-grid {
+        gap: 1.5em;
+    }
+  
+    #checkout-form {
+        display: grid;
+        grid-template-columns: auto auto;
+        grid-template-rows: auto auto auto;
+    }
+  
+    #checkout-form fieldset:nth-of-type(1) {
+        grid-column: 1;
+        grid-row: 1/3;
+    }
+  
+    #checkout-form fieldset:nth-of-type(2) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+  
+    #checkout-form fieldset:nth-of-type(3) {
+        grid-column: 2;
+        grid-row: 2;
+    }
+  
+    #checkout-form button:nth-of-type(1) {
+        grid-column: 1/3;
+        grid-row: 3;
+    }
+
+
+    #checkout-form fieldset:nth-of-type(2) {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    #checkout-form fieldset:nth-of-type(3) {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    #checkout-form button:nth-of-type(1) {
+        grid-column: 1/3;
+        grid-row: 3;
+    }
+
+    .product-list {
+        justify-content: center;
+        padding: 0;
+    }
+
+    footer {
+        padding: 1em 0;
+    }
+
+    .close-modal {
+      bottom: 75%;
+      left:72%;
+      font-size: 2.1em;
+    }
+
+    .product-modal-content {
+      width: 50%;
+    }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sleep Outside | Top Products:</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/med.css" />
+    <link rel="stylesheet" href="../css/large.css" />
+    <script type="module" src="./product-list.js"></script>
+  </head>
+  <body>
+    <header class="divider" id="main-header"></header>
+    <ul class="breadcrumbs">
+      <li><a href="../index.html">Home</a></li>
+      <li><a id="categoryBreadcrumb" href="#">Category</a></li>
+    </ul>
+    <br />
+    <section class="alert-list">
+      <!-- Alerts will be dynamically added here -->
+    </section>
+    <main class="divider">
+      <div class="hero">
+        <img
+          src="/images/banner-sm.jpg"
+          srcset="/images/banner-sm.jpg 500w, /images/banner.jpg"
+          alt="image of a high mountain lake"
+        />
+        <div class="logo logo--square">
+          <img src="/images/noun_Tent_2517.svg" alt="tent image for logo" />
+          <div>Sleep<span class="highlight">Outside</span></div>
+        </div>
+      </div>
+      <section class="mission">
+        <p>We spend too much time these days indoors...sitting usually.</p>
+        <p>No wonder we are a mess!</p>
+        <p>
+          What we really need is to get outside...in fact SLEEP outside. Our
+          mission is to provide you with everything you need to do this
+          comfortably at an affordable price.
+        </p>
+      </section>
+      <section class="products">
+        <h2>Top Products</h2>
+        <div class="search-products">
+          <label>Search:</label>
+          <input type="text" placeholder="enter a brand or product name!" />
+        </div>
+        <select aria-label="dropdown-sorter" id="sorter">
+          <option value="name-asc">Name (A-Z)</option>
+          <option value="name-desc">Name (Z-A)</option>
+          <option value="price-asc">Price (Low to High)</option>
+          <option value="price-desc">Price (High to Low)</option>
+        </select>
+        <ul class="product-list"></ul>
+      </section>
+    </main>
+    <footer id="main-footer"></footer>
+  </body>
+  <script src="../js/cartCount.js" type="module"></script>
+</html>
