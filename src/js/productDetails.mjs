@@ -2,9 +2,6 @@ import { setLocalStorage, updateCartCount, getLocalStorage } from "./utils.mjs";
 import { findProductById, getProductsByCategory } from "./externalServices.mjs";
 //This file is responsible for rendering product details. It defines functions for adding products to the cart, calculating discount percentages, and rendering product details. It also exports a productDetails function for rendering product details on the product details page.
 
-const baseURL = import.meta.env.VITE_SERVER_URL
-
-
 function addProductToCart(product) {
   let storage = localStorage.getItem("so-cart") || '[]';
   const cartItems = JSON.parse(storage);
@@ -28,20 +25,37 @@ function calculateDiscountPercentage(SuggestedRetailPrice, FinalPrice) {
 }
 
 async function addToCartHandler(e) {
-  const product = await findProductById(e.target.dataset.id);
-  addProductToCart(product);
-  updateCartCount();
+  const button = e.currentTarget;
+  const originalText = button.textContent;
+
+  button.disabled = true;
+  button.textContent = "Adding…";
+
+  try {
+    const product = await findProductById(button.dataset.id);
+    addProductToCart(product);
+    updateCartCount();
+    button.textContent = "Added to cart ✓";
+  } catch (error) {
+    button.textContent = "Could not add item";
+    console.error(error);
+  } finally {
+    window.setTimeout(() => {
+      button.disabled = false;
+      button.textContent = originalText;
+    }, 1600);
+  }
 }
 
 export async function renderProductDetails(product) {
   const temp = document.querySelector("#product-temp");
   const newProduct = document.importNode(temp.content, true);
 
-  newProduct.querySelector("h3").textContent = product.Brand.Name;
-  newProduct.querySelector("h2.divider").textContent = product.NameWithoutBrand;
+  newProduct.querySelector(".product-detail__brand").textContent = product.Brand.Name;
+  newProduct.querySelector(".product-detail__title").textContent = product.NameWithoutBrand;
 
   // Declare imgContainer to append images (primary or carousel)
-  let imgContainer = newProduct.querySelector(".divider");
+  let imgContainer = newProduct.querySelector(".product-detail__media");
 
   // Check if ExtraImages exist
   if (product.Images.ExtraImages && product.Images.ExtraImages.length > 0) {
@@ -128,44 +142,48 @@ export async function renderProductDetails(product) {
   newProduct.querySelector(".product-card__price").appendChild(discount);
   newProduct.querySelector(".product-card__price").appendChild(ourPrice);
 
-  newProduct.querySelector(".product__color").textContent = product.Colors.ColorName;
+  newProduct.querySelector(".product__color").textContent = `Color: ${product.Colors.ColorName}`;
   newProduct.querySelector(".product__description").innerHTML = product.DescriptionHtmlSimple;
   newProduct.querySelector("#addToCart").setAttribute("data-id", product.Id);
 
   document.querySelector("main").appendChild(newProduct);
 
-  //? Create a card to contain the product detail's text in the modal.
-  let modalCard = document.createElement("div");
-  //? Target the modal.
-  let modalText = document.querySelector(".product-modal-content");
+  const modalBody = document.querySelector(".product-modal-body");
+  const summaryGrid = document.createElement("div");
+  summaryGrid.classList.add("product-summary-grid");
 
-  //? Create p elements to append to the modalCard. 
-  let productName = document.createElement("p");
-  let brandName = document.createElement("p");
-  let suggestedSalePrice = document.createElement("p");
-  let disc = document.createElement("p");
-  let finalPrice = document.createElement("p");
-  let description = document.createElement("p");
+  const summaryItems = [
+    ["Product", product.NameWithoutBrand],
+    ["Brand", product.Brand.Name],
+    ["Color", product.Colors.ColorName],
+    ["Retail price", `$${product.SuggestedRetailPrice}`],
+    ["Your price", `$${product.FinalPrice}`],
+    ["You save", `${discountPercentage}%`],
+  ];
 
-  //? Set values of text to the elements.
-  productName.textContent = `Product Name: ${product.Brand.Name}`;
-  brandName.textContent = ` Brand Name: ${product.NameWithoutBrand}`;
-  suggestedSalePrice.textContent = `Suggested Retail Price: $${product.SuggestedRetailPrice}`;
-  disc.textContent = `Product Discount: $${calculateDiscountPercentage(product.SuggestedRetailPrice, product.FinalPrice)}`;
-  finalPrice.textContent = `Product Final Price: $${product.FinalPrice}`;
-  description.innerHTML = `Product Description: ${product.DescriptionHtmlSimple}`;
-  
-  //? Append all the elements to the card.
-  modalCard.append(productName);
-  modalCard.append(brandName);
-  modalCard.append(suggestedSalePrice);
-  modalCard.append(disc);
-  modalCard.append(finalPrice);
-  modalCard.append(description);
+  summaryItems.forEach(([label, value]) => {
+    const item = document.createElement("div");
+    const itemLabel = document.createElement("span");
+    const itemValue = document.createElement("strong");
 
-  //? Append the card to the modal
-  modalText.append(modalCard);
-  // console.log(modalText);
+    item.classList.add("product-summary-item");
+    itemLabel.textContent = label;
+    itemValue.textContent = value;
+    item.append(itemLabel, itemValue);
+    summaryGrid.appendChild(item);
+  });
+
+  const descriptionSource = document.createElement("div");
+  descriptionSource.innerHTML = product.DescriptionHtmlSimple;
+  const fullDescription = descriptionSource.textContent.trim();
+  const description = document.createElement("p");
+  description.classList.add("product-summary-description");
+  description.textContent =
+    fullDescription.length > 320
+      ? `${fullDescription.slice(0, 320).trim()}…`
+      : fullDescription;
+
+  modalBody.replaceChildren(summaryGrid, description);
 }
 
 
@@ -175,28 +193,32 @@ function renderErrorPage() {
   const temp = document.querySelector("#product-temp");
   const noProduct = document.importNode(temp.content, true);
 
-  noProduct.querySelector("h3").remove();
-  noProduct.querySelector("h2.divider").textContent = "Sorry! Product not found.";
-
-  noProduct.querySelector("img.divider").remove();
+  noProduct.querySelector(".product-detail__brand").remove();
+  noProduct.querySelector(".product-detail__title").textContent = "Sorry! Product not found.";
+  noProduct.querySelector(".product-detail__media").remove();
 
   noProduct.querySelector(".product-card__price").remove();
   noProduct.querySelector(".product__color").remove();
   noProduct.querySelector(".product__description").textContent = errorMessage;
 
-  noProduct.querySelector("#addToCart").innerHTML = "<a href=\"/index.html\">Return to Home Page";
+  const returnLink = document.createElement("a");
+  returnLink.href = "/index.html";
+  returnLink.classList.add("button");
+  returnLink.textContent = "Return to Home Page";
+  noProduct.querySelector("#addToCart").replaceWith(returnLink);
+  noProduct.querySelector("#quickViewBtn").remove();
 
   document.querySelector("main").appendChild(noProduct);
 }
 
 
-export async function productDetails(productID, productCategory) {
+export async function productDetails(productID, prefetchedProduct) {
   try {
-    let product = await findProductById(productID, productCategory);
+    let product = prefetchedProduct || await findProductById(productID);
 
     if (product == undefined) throw new Error(`Not a valid product ID: "${productID}"`);
 
-    await renderProductDetails(product, productCategory, product.NameWithoutBrand);
+    await renderProductDetails(product);
     document.getElementById('addToCart').addEventListener('click', addToCartHandler);
 
      // Render recommended products
@@ -232,18 +254,16 @@ async function renderRandomRecommendedProduct() {
     const recommendedContainer = document.createElement('div');
     recommendedContainer.classList.add('recommended-container');
 
-    // Fetch three random products and create smaller images for each
-    for (let i = 0; i < 3; i++) {
-      // Select a random category
-      const randomCategory = shuffledCategories[Math.floor(Math.random() * shuffledCategories.length)];
+    // Load recommendation categories together instead of waiting on each one.
+    const recommendationCategories = shuffledCategories.slice(0, 3);
+    const recommendationGroups = await Promise.all(
+      recommendationCategories.map((category) => getProductsByCategory(category))
+    );
+    const recommendations = recommendationGroups.map(
+      (products) => products[Math.floor(Math.random() * products.length)]
+    );
 
-      // Fetch products for the random category
-      const response = await fetch(baseURL + `/products/search/${randomCategory}`);
-      const data = await response.json();
-      const productsInCategory = data.Result;
-
-      // Select a random product from the fetched list
-      const randomProduct = productsInCategory[Math.floor(Math.random() * productsInCategory.length)];
+    recommendations.forEach((randomProduct) => {
 
       // Create a container for each recommended product
       const productContainer = document.createElement('div');
@@ -254,24 +274,21 @@ async function renderRandomRecommendedProduct() {
       productImage.src = randomProduct.Images.PrimaryLarge; // Adjust based on your data structure
       productImage.alt = randomProduct.NameWithoutBrand;
 
-      // Add a click event listener to the image
-      productImage.addEventListener('click', () => {
-        // Redirect to the product details page when the image is clicked
-        window.location.href = `/product-pages/index.html?product=${randomProduct.Id}`;
-      });
-
       // Create a link for each recommended product
       const productLink = document.createElement('a');
       productLink.href = `/product-pages/index.html?product=${randomProduct.Id}`;
-      productLink.textContent = '';
+      productLink.setAttribute("aria-label", `View ${randomProduct.NameWithoutBrand}`);
 
-      // Append the image and link to the product container
-      productContainer.appendChild(productImage);
+      const productName = document.createElement("p");
+      productName.textContent = randomProduct.NameWithoutBrand;
+
+      // Make the full recommendation content a useful product link.
+      productLink.append(productImage, productName);
       productContainer.appendChild(productLink);
 
       // Append the product container to the recommended container
       recommendedContainer.appendChild(productContainer);
-    }
+    });
 
     // Append the recommended container to the main container
     document.querySelector('main').appendChild(recommendedContainer);

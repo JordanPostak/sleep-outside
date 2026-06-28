@@ -23,57 +23,71 @@
         <li><a id="checkoutBreadcrumb" href="#">Checkout</a></li>
       </ul>
     </div>
-    <br />
-    <br />
-    <br />
-    <main class="divider">
-      <section class="products">
-        <h2>Review & Place your Order</h2>
-        <p><i>*All fields are required.</i></p>
-        <form method="post" id="checkout-form">
-          <fieldset>
-            <legend>Shipping</legend>
+    <main class="divider checkout-page">
+      <section class="products checkout-shell">
+        <div class="checkout-heading">
+          <p class="checkout-eyebrow">Final trail check</p>
+          <h1>Review Your Demo Order</h1>
+          <p>See how checkout would work on a complete SleepOutside store.</p>
+        </div>
+        <aside class="checkout-demo-notice" role="note">
+          <strong>Demonstration checkout only</strong>
+          <p>
+            This is not a real store. No order will be placed, no payment will
+            be processed, and your form details will not be sent or saved. A
+            summary containing only the demo items, total, and time will be
+            kept locally under Recent Orders. Please use fictional information only.
+          </p>
+        </aside>
+        <form id="checkout-form" autocomplete="off">
+          <fieldset class="checkout-card checkout-shipping">
+            <legend>Shipping details</legend>
+            <p class="checkout-field-note">All fields are required. Use fictional details.</p>
             <label for="fname"
-              >First Name<input name="fname" type="text" required
+              >First name<input id="fname" name="fname" type="text" placeholder="Alex" required
             /></label>
             <label for="lname"
-              >Last Name<input name="lname" type="text" required
+              >Last name<input id="lname" name="lname" type="text" placeholder="Camper" required
             /></label>
             <label for="street"
-              >Street Address<input name="street" type="text" required
+              >Street address<input id="street" name="street" type="text" placeholder="123 Trail Road" required
             /></label>
             <label for="city"
-              >City<input name="city" type="text" required
+              >City<input id="city" name="city" type="text" placeholder="Pine Valley" required
             /></label>
             <label for="state"
-              >State<input name="state" type="text" required
+              >State<input id="state" name="state" type="text" placeholder="UT" maxlength="2" required
             /></label>
             <label for="zip"
-              >Zip<input name="zip" id="zip" type="text" required
+              >ZIP code<input name="zip" id="zip" type="text" inputmode="numeric" placeholder="84000" required
             /></label>
           </fieldset>
-          <fieldset>
-            <legend>Payment</legend>
+          <fieldset class="checkout-card checkout-payment">
+            <legend>Demo payment</legend>
+            <p class="checkout-field-note">Use the fictional test values shown below.</p>
             <label for="cardNumber"
-              >Card Number<input
+              >Card number<input
+                id="cardNumber"
                 name="cardNumber"
                 type="text"
-                value="1234123412341234"
+                value="4242424242424242"
+                inputmode="numeric"
                 pattern="^(\d{4}\s?){4}$"
                 required
             /></label>
             <label for="expiration"
               >Expiration<input
+                id="expiration"
                 name="expiration"
                 type="text"
-                value="04/2024"
+                value="12/2030"
                 required
             /></label>
             <label for="code"
-              >Security Code<input name="code" type="text" value="123" required
+              >Security code<input id="code" name="code" type="text" inputmode="numeric" value="123" required
             /></label>
           </fieldset>
-          <fieldset id="order-summary">
+          <fieldset id="order-summary" class="checkout-card checkout-summary">
             <legend>Order Summary</legend>
             <p id="subtotal">
               Item Subtotal<span></span><span class="price"></span>
@@ -85,8 +99,43 @@
             <p id="orderTotal"><b>Order Total</b><span class="price"></span></p>
             <input type="hidden" name="orderTotal" value="0.00" />
           </fieldset>
-          <button type="submit">Checkout</button>
+          <div class="checkout-submit">
+            <button type="submit">Run Demo Checkout</button>
+            <p>This button will not submit or store your information.</p>
+            <p id="checkout-status" role="status" aria-live="polite"></p>
+          </div>
         </form>
+        <dialog
+          id="demo-checkout-dialog"
+          class="demo-checkout-dialog"
+          aria-labelledby="demo-dialog-title"
+        >
+          <button
+            type="button"
+            class="demo-dialog__close"
+            aria-label="Close demo confirmation"
+          >
+            &times;
+          </button>
+          <div class="demo-dialog__icon" aria-hidden="true">✓</div>
+          <p class="demo-dialog__eyebrow">Simulation complete</p>
+          <h2 id="demo-dialog-title">No order was placed</h2>
+          <p>
+            You successfully completed the checkout demonstration, but this
+            was only a simulation.
+          </p>
+          <ul>
+            <li>No payment was processed.</li>
+            <li>No address or card information was sent or saved.</li>
+            <li>No confirmation email or real order was created.</li>
+            <li>A demo summary was added to Recent Orders in this browser.</li>
+            <li>Your cart was cleared to complete the simulation.</li>
+          </ul>
+          <div class="demo-dialog__actions">
+            <button type="button" class="demo-dialog__done">Close Demo</button>
+            <a href="../cart/index.html" class="button button--secondary">Return to Cart</a>
+          </div>
+        </dialog>
       </section>
     </main>
 

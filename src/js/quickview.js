@@ -1,11 +1,29 @@
-const quickViewBtn = document.getElementById("quickViewBtn");
 const productModal = document.getElementById("product-modal");
-const closeMod = document.getElementsByClassName("close-modal")[0];
+const closeButton = productModal.querySelector(".close-modal");
+let lastFocusedElement;
 
-quickViewBtn.onclick = function() {
-    productModal.style.display = "block";
+function openProductSummary(trigger) {
+  lastFocusedElement = trigger;
+  productModal.hidden = false;
+  document.body.classList.add("modal-open");
+  closeButton.focus();
 }
 
-closeMod.onclick = function() {
-    productModal.style.display = "none";
+function closeProductSummary() {
+  productModal.hidden = true;
+  document.body.classList.remove("modal-open");
+  lastFocusedElement?.focus();
 }
+
+document.addEventListener("click", (event) => {
+  const summaryButton = event.target.closest("#quickViewBtn");
+
+  if (summaryButton) openProductSummary(summaryButton);
+  if (event.target === productModal) closeProductSummary();
+});
+
+closeButton.addEventListener("click", closeProductSummary);
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !productModal.hidden) closeProductSummary();
+});

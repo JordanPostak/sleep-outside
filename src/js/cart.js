@@ -8,138 +8,141 @@ loadHeaderFooter();
 
 function renderCartContents() {
   const cartItems = getLocalStorage("so-cart");
+  const productList = document.querySelector(".cart-list");
+  const cartFooter = document.querySelector(".cart-footer");
+  const checkoutLink = document.querySelector(".cart-checkout");
+  const clearCartButton = document.querySelector(".clear-cart");
+  const cartActions = document.querySelector(".cart-actions");
 
-  // Check if there are items in the cart
   if (cartItems && cartItems.length > 0) {
-    // Cart has items
-    const productList = document.querySelector(".product-list");
-    productList.innerHTML = ""; // Clear the current cart display
+    productList.replaceChildren();
 
     cartItems.forEach((item, index) => {
-      // Create a cart item element
       const cartItem = document.createElement("li");
-      cartItem.classList.add("cart-card", "divider");
-
-      // Display item details (name, price, etc.)
+      cartItem.classList.add("cart-card");
       cartItem.innerHTML = cartItemTemplate(item, index);
 
-      // Create a "Remove" button
       const removeButton = document.createElement("button");
-      removeButton.classList.add("remove-button");
+      removeButton.type = "button";
+      removeButton.classList.add("button--danger", "remove-button");
       removeButton.textContent = "Remove";
-
-      // Set up a click event listener for the "Remove" button
       removeButton.addEventListener("click", () => {
         removeFromCart(index);
         updateCartCount();
       });
 
-      // Append the "Remove" button to the cart item
-      cartItem.appendChild(removeButton);
-
-      // Append the cart item to the product list
+      cartItem.querySelector(".cart-card__actions").appendChild(removeButton);
       productList.appendChild(cartItem);
     });
 
-    // Calculate total price
     const total = cartItems.reduce(
-      (acc, item) => acc + item.FinalPrice * item.Quantity,
+      (sum, item) => sum + item.FinalPrice * item.Quantity,
       0
     );
 
-    // Create HTML for total and insert it into the element
-    const totalHTML = `<p class="cart-total">Total: $${total.toFixed(2)}</p>`;
-    const cartFooter = document.querySelector(".cart-footer");
-    cartFooter.innerHTML = totalHTML;
-
-    // Show the cart footer
+    cartFooter.innerHTML = `<p class="cart-total"><span>Order total</span>$${total.toFixed(2)}</p>`;
     cartFooter.classList.remove("hide");
+    checkoutLink.classList.remove("hide");
+    clearCartButton.classList.remove("hide");
+    cartActions.classList.remove("hide");
   } else {
-    // Cart is empty
-    document.querySelector(".product-list").innerHTML =
-      "<p>Your cart is empty.</p>";
-    document.querySelector(".cart-footer").classList.add("hide");
+    productList.innerHTML =
+      `<li class="cart-empty"><strong>Your cart is empty.</strong><span>Looks like your next adventure is still waiting.</span><a class="button" href="../index.html">Browse Products</a></li>`;
+    cartFooter.classList.add("hide");
+    checkoutLink.classList.add("hide");
+    clearCartButton.classList.add("hide");
+    cartActions.classList.add("hide");
   }
 }
 
 function cartItemTemplate(item, index) {
-  // Initialize the quantity display to 1 if it's undefined
   if (item.Quantity === undefined) {
     item.Quantity = 1;
   }
-  // Calculate the item's price based on the quantity
-  const itemPrice = item.FinalPrice * item.Quantity;
 
-  return `<a href="#" class="cart-card__image">
+  const itemPrice = item.FinalPrice * item.Quantity;
+  const productUrl = `../product-pages/index.html?product=${item.Id}`;
+  const color = Array.isArray(item.Colors)
+    ? item.Colors[0]?.ColorName
+    : item.Colors?.ColorName;
+
+  return `<a href="${productUrl}" class="cart-card__image" aria-label="View ${item.Name}">
     <img
-      srcset="${item.Images.PrimarySmall} 320w,
-              ${item.Images.PrimaryMedium} 500w,
-              ${item.Images.PrimaryLarge} 768w"
-      sizes="(max-width: 320px),
-             (max-width: 570px)"
+      src="${item.Images.PrimaryMedium || item.Images.PrimarySmall}"
       alt="${item.Name}"
+      loading="lazy"
     />
   </a>
-  <a href="#">
-    <h2 class="card__name">${item.Name}</h2>
-  </a>
-  <p class="cart-card__color">${item.Colors[0].ColorName}</p>
-  <div class="quantity-controls">
-    <button class="decrease-quantity" data-index="${index}">-</button>
-    <p class="cart-card__quantity">QTY: ${item.Quantity}</p>
-    <button class="increase-quantity" data-index="${index}">+</button>
+  <div class="cart-card__details">
+    <p class="cart-card__eyebrow">Adventure gear</p>
+    <a href="${productUrl}" class="cart-card__title-link">
+      <h3 class="card__name">${item.Name}</h3>
+    </a>
+    <p class="cart-card__color"><span>Color</span>${color || "Not specified"}</p>
+    <p class="cart-card__unit-price">$${Number(item.FinalPrice).toFixed(2)} each</p>
   </div>
-  <p class="cart-card__price">$${itemPrice.toFixed(2)}</p>`;
+  <div class="cart-card__actions">
+    <p class="cart-card__price"><span>Item total</span>$${itemPrice.toFixed(2)}</p>
+    <div class="quantity-controls" aria-label="Quantity controls">
+      <button type="button" class="button--icon decrease-quantity" data-index="${index}" aria-label="Decrease quantity">−</button>
+      <p class="cart-card__quantity"><span class="sr-only">Quantity:</span>${item.Quantity}</p>
+      <button type="button" class="button--icon increase-quantity" data-index="${index}" aria-label="Increase quantity">+</button>
+    </div>
+  </div>`;
 }
 
 function removeFromCart(index) {
   const cartItems = getLocalStorage("so-cart");
   if (cartItems && cartItems.length > index) {
-    cartItems.splice(index, 1); // Remove the item at the specified index
+    cartItems.splice(index, 1);
     localStorage.setItem("so-cart", JSON.stringify(cartItems));
-    renderCartContents(); // Update the cart display
+    renderCartContents();
   }
 }
 
-// Add event listeners for quantity control buttons
 document.addEventListener("click", (event) => {
   if (event.target.classList.contains("decrease-quantity")) {
-    const index = event.target.getAttribute("data-index");
-    decreaseQuantity(index);
+    decreaseQuantity(event.target.dataset.index);
   } else if (event.target.classList.contains("increase-quantity")) {
-    const index = event.target.getAttribute("data-index");
-    increaseQuantity(index);
+    increaseQuantity(event.target.dataset.index);
   }
 });
 
-// Function to decrease quantity
 function decreaseQuantity(index) {
   const cartItems = getLocalStorage("so-cart");
-  if (cartItems && cartItems.length > index) {
-    if (cartItems[index].Quantity > 1) {
-      cartItems[index].Quantity--;
-      updateCartAndRender(cartItems);
-    }
+  if (cartItems && cartItems.length > index && cartItems[index].Quantity > 1) {
+    cartItems[index].Quantity--;
+    updateCartAndRender(cartItems);
   }
 }
 
-// Function to increase quantity
 function increaseQuantity(index) {
   const cartItems = getLocalStorage("so-cart");
   if (cartItems && cartItems.length > index) {
     if (cartItems[index].Quantity === undefined) {
-      cartItems[index].Quantity = 1; // Initialize to 1 if undefined
+      cartItems[index].Quantity = 1;
     }
     cartItems[index].Quantity++;
     updateCartAndRender(cartItems);
   }
 }
 
-// Function to update the cart and render the contents
 function updateCartAndRender(cartItems) {
   localStorage.setItem("so-cart", JSON.stringify(cartItems));
   renderCartContents();
-  updateCartCount(); // Call the updateCartCount function to update the cart count
+  updateCartCount();
 }
+
+document.querySelector(".clear-cart").addEventListener("click", () => {
+  const confirmed = window.confirm(
+    "Clear every item from your cart? This cannot be undone."
+  );
+
+  if (confirmed) {
+    localStorage.setItem("so-cart", "[]");
+    renderCartContents();
+    updateCartCount();
+  }
+});
 
 renderCartContents();

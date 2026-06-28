@@ -27,43 +27,72 @@
         <li><a id="productBreadcrumb" href="#">product</a></li>
       </ul>
     </div>
-    <br />
-    <br />
-    <br />
 
-    <button type="submit" id="quickViewBtn">Quick View</button>
-
-    <!-- Modal for displaying product details -->
-    <div id="product-modal" class="product-modal">
+    <div
+      id="product-modal"
+      class="product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="product-summary-title"
+      hidden
+    >
       <div class="product-modal-content">
-        <span class="close-modal">&times;</span>
+        <button class="close-modal" type="button" aria-label="Close product summary">
+          &times;
+        </button>
+        <h2 id="product-summary-title">Product at a Glance</h2>
+        <p class="product-summary-intro">
+          The essential details to help you decide.
+        </p>
+        <div class="product-modal-body"></div>
       </div>
     </div>
 
-    <main class="divider">
+    <main class="divider product-page-main">
       <template id="product-temp">
         <section class="product-detail">
-          <h3></h3>
-          <h2 class="divider"></h2>
-          <img class="divider" alt="" />
-          <p class="product-card__price"></p>
-          <p class="product__color"></p>
-          <p class="product__description"></p>
-          <button id="addToCart" data-id="">Add to Cart</button>
+          <div class="product-detail__media"></div>
+          <div class="product-detail__info">
+            <h3 class="product-detail__brand"></h3>
+            <h1 class="product-detail__title"></h1>
+            <div class="product-card__price"></div>
+            <p class="product__color"></p>
+            <div class="product__description"></div>
+            <div class="product-detail__actions">
+              <button type="button" id="addToCart" data-id="">Add to Cart</button>
+              <button
+                type="button"
+                id="quickViewBtn"
+                aria-haspopup="dialog"
+                aria-controls="product-modal"
+              >
+                View Product Summary
+              </button>
+            </div>
+          </div>
         </section>
       </template>
     </main>
     
-    <div class="comments">
-      
-      <textarea name="comments-section" id="comment-input" cols="30" rows="10" placeholder="Add Your Comments Here"></textarea>
-      <button id="addCommentBtn" type="submit">Add Comment</button>
-    </div>
-
-    <div class="commentsSect">
-      <p class="commSect">Comments Section</p>
-      <div id="comments-container"></div>
-    </div>
+    <section class="comments-panel" aria-labelledby="comments-heading">
+      <div class="comments-panel__header">
+        <p>Campfire conversation</p>
+        <h2 id="comments-heading">Comments</h2>
+      </div>
+      <div class="comments">
+        <label for="comment-input">Share your experience or ask a question</label>
+        <textarea
+          name="comments-section"
+          id="comment-input"
+          rows="5"
+          placeholder="Write a comment..."
+        ></textarea>
+        <button id="addCommentBtn" type="button">Add Comment</button>
+      </div>
+      <div class="commentsSect">
+        <div id="comments-container" aria-live="polite"></div>
+      </div>
+    </section>
     
     <script defer src="../js/cartCount.js" type="module"></script>
     <script type="module" src="../js/quickview.js"></script>

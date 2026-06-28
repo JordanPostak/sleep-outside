@@ -1,6 +1,8 @@
 import { getLocalStorage } from "./utils.mjs";
 
 const baseURL = import.meta.env.VITE_SERVER_URL
+const categoryRequests = new Map();
+const productRequests = new Map();
 
 function convertToJson(res) {
   if (res.ok) {
@@ -11,16 +13,35 @@ function convertToJson(res) {
 }
 
 export function getProductsByCategory(category = "tents") {
-  return fetch(baseURL + `/products/search/${category}`)
-    .then(response => convertToJson(response))
-    .then((data) => data.Result);
+  if (!categoryRequests.has(category)) {
+    const request = fetch(baseURL + `/products/search/${category}`)
+      .then((response) => convertToJson(response))
+      .then((data) => data.Result)
+      .catch((error) => {
+        categoryRequests.delete(category);
+        throw error;
+      });
+
+    categoryRequests.set(category, request);
+  }
+
+  return categoryRequests.get(category);
 }
 
 export async function findProductById(id) {
-  const product = await fetch(baseURL + `/product/${id}`)
-  .then(response => convertToJson(response))
-  .then((data) => data.Result);
-  return product;
+  if (!productRequests.has(id)) {
+    const request = fetch(baseURL + `/product/${id}`)
+      .then((response) => convertToJson(response))
+      .then((data) => data.Result)
+      .catch((error) => {
+        productRequests.delete(id);
+        throw error;
+      });
+
+    productRequests.set(id, request);
+  }
+
+  return productRequests.get(id);
 }
 
 export async function checkout(payload){

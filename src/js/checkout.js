@@ -1,9 +1,18 @@
-import { loadHeaderFooter } from "./utils.mjs";
+import {
+  loadHeaderFooter,
+  saveDemoOrder,
+  setLocalStorage,
+  updateCartCount,
+} from "./utils.mjs";
 import checkoutProcess from "./checkoutProcess.mjs";
 
 loadHeaderFooter();
 
 const form = document.querySelector("#checkout-form");
+const demoDialog = document.querySelector("#demo-checkout-dialog");
+const closeDialogButtons = demoDialog.querySelectorAll(
+  ".demo-dialog__close, .demo-dialog__done"
+);
 
 checkoutProcess.init("so-cart", document.querySelector("#order-summary"));
 
@@ -16,35 +25,36 @@ form
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
-  checkoutProcess.checkout(e.target);
+  const submitButton = form.querySelector("button[type='submit']");
+  const status = document.querySelector("#checkout-status");
+
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Simulating Checkout…";
+  status.textContent = "Running the checkout demonstration…";
+
+  window.setTimeout(() => {
+    submitButton.disabled = false;
+    submitButton.textContent = "Run Demo Checkout";
+    status.textContent =
+      "Demo complete—a local summary was added to Recent Orders and the cart was cleared.";
+    saveDemoOrder(checkoutProcess.list, checkoutProcess.orderTotal);
+    setLocalStorage("so-cart", []);
+    updateCartCount();
+    demoDialog.showModal();
+  }, 900);
 });
 
-// {
-//     orderDate: '2021-01-27T18:18:26.095Z',
-//     fname: "John",
-//     lname: "Doe",
-//     street: "123 Main",
-//     city: "Rexburg",
-//     state: "ID",
-//     zip: "83440",
-//     cardNumber: "1234123412341234",
-//     expiration: "8/21",
-//     code: "123",
-//     orderTotal: "298.18",
-//     shipping: 12,
-//     tax: "16.20"
-//   }
+closeDialogButtons.forEach((button) => {
+  button.addEventListener("click", () => demoDialog.close());
+});
 
-// cardNumber: "1234123412341234"
-// city: "STV"
-// code: "123"
-// expiration: "04/2024"
-// fname: "Chad"
-// lname: "Chaddington"
-// orderDate: Date Thu Oct 26 2023 10:31:20 GMT-0700 (Mountain Standard Time)
-// orderTotal: "333.96"
-// shipping: "16.00"
-// state: "AZ"
-// street: "123 Bob's avenue"
-// tax: "18.00"
-// zip: "34500"
+demoDialog.addEventListener("click", (event) => {
+  if (event.target === demoDialog) {
+    demoDialog.close();
+  }
+});

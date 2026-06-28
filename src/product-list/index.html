@@ -15,43 +15,52 @@
       <li><a href="../index.html">Home</a></li>
       <li><a id="categoryBreadcrumb" href="#">Category</a></li>
     </ul>
-    <br />
     <section class="alert-list">
       <!-- Alerts will be dynamically added here -->
     </section>
-    <main class="divider">
+    <main class="divider hero-page">
       <div class="hero">
         <img
           src="/images/banner-sm.jpg"
           srcset="/images/banner-sm.jpg 500w, /images/banner.jpg"
           alt="image of a high mountain lake"
         />
-        <div class="logo logo--square">
-          <img src="/images/noun_Tent_2517.svg" alt="tent image for logo" />
-          <div>Sleep<span class="highlight">Outside</span></div>
+        <div class="hero-copy">
+          <div class="hero-copy-top">
+            <p>
+              Life keeps us indoors more than it should&mdash;sitting,
+              scrolling, and dreaming of fresh air.
+            </p>
+            <p class="hero-callout">It&rsquo;s time to step outside.</p>
+          </div>
+          <p class="hero-copy-bottom">
+            At SleepOutside, our mission is simple: make every night under the
+            stars comfortable, memorable, and affordable. Whether you&rsquo;re a
+            first-time camper or a seasoned adventurer, we&rsquo;ll help you find
+            the gear to unplug, explore, and rest easy outdoors.
+          </p>
         </div>
       </div>
-      <section class="mission">
-        <p>We spend too much time these days indoors...sitting usually.</p>
-        <p>No wonder we are a mess!</p>
-        <p>
-          What we really need is to get outside...in fact SLEEP outside. Our
-          mission is to provide you with everything you need to do this
-          comfortably at an affordable price.
-        </p>
-      </section>
       <section class="products">
         <h2>Top Products</h2>
-        <div class="search-products">
-          <label>Search:</label>
-          <input type="text" placeholder="enter a brand or product name!" />
+        <div class="product-controls">
+          <label class="search-products">
+            <span>Search products</span>
+            <input
+              type="search"
+              placeholder="Search by brand or product name"
+            />
+          </label>
+          <label class="sort-products">
+            <span>Sort by</span>
+            <select id="sorter">
+              <option value="name-asc">Name (A-Z)</option>
+              <option value="name-desc">Name (Z-A)</option>
+              <option value="price-asc">Price (Low to High)</option>
+              <option value="price-desc">Price (High to Low)</option>
+            </select>
+          </label>
         </div>
-        <select aria-label="dropdown-sorter" id="sorter">
-          <option value="name-asc">Name (A-Z)</option>
-          <option value="name-desc">Name (Z-A)</option>
-          <option value="price-asc">Price (Low to High)</option>
-          <option value="price-desc">Price (High to Low)</option>
-        </select>
         <ul class="product-list"></ul>
       </section>
     </main>

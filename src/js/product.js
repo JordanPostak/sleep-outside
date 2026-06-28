@@ -8,22 +8,18 @@ const productId = getParam("product");
 
 async function getCategoryAndProductName() {
   try {
-    // First, fetch the product's category using getProductsByCategory
-    const productCategory = await getProductsByCategory(productId);
-
-    // Then, fetch the product's name using findProductById
+    // Fetch the selected product once, then use its category for the count.
     const product = await findProductById(productId);
 
     // Extract the category and product name
     const category = product.Category;
     const productName = product.NameWithoutBrand;
 
-    // Fetch the number of items in the category
-    const categoryProducts = await getProductsByCategory(category);
+    // Render the product immediately while the category count loads separately.
+    productDetails(productId, product);
 
-    // Update the breadcrumb links with the correct category and product names
-    document.getElementById("categoryBreadcrumb").textContent =
-      category + ` (${categoryProducts.length} items)`;
+    // Update the breadcrumb links with the product information we already have.
+    document.getElementById("categoryBreadcrumb").textContent = category;
     document.getElementById("productBreadcrumb").textContent = productName;
 
     // Get the element by its ID
@@ -32,8 +28,9 @@ async function getCategoryAndProductName() {
     // Update the href attribute
     categoryBreadcrumb.href = `/product-list/?category=${category}`;
 
-    // Continue with rendering the product details
-    productDetails(productId);
+    const categoryProducts = await getProductsByCategory(category);
+    categoryBreadcrumb.textContent =
+      `${category} (${categoryProducts.length} items)`;
   } catch (error) {
     console.error(error);
   }

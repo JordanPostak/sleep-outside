@@ -17,29 +17,30 @@
     <ul class="breadcrumbs">
       <li><a href="#">Home</a></li>
     </ul>
-    <br />
-    <main class="divider">
+    <main class="divider hero-page">
       <div class="hero">
         <img
           src="/images/banner-sm.jpg"
           srcset="/images/banner-sm.jpg 500w, /images/banner.jpg"
           alt="image of a high mountain lake"
         />
-        <div class="logo logo--square">
-          <img src="/images/noun_Tent_2517.svg" alt="tent image for logo" />
-          <div>Sleep<span class="highlight">Outside</span></div>
+        <div class="hero-copy">
+          <div class="hero-copy-top">
+            <p>
+              Life keeps us indoors more than it should&mdash;sitting,
+              scrolling, and dreaming of fresh air.
+            </p>
+            <p class="hero-callout">It&rsquo;s time to step outside.</p>
+          </div>
+          <p class="hero-copy-bottom">
+            At SleepOutside, our mission is simple: make every night under the
+            stars comfortable, memorable, and affordable. Whether you&rsquo;re
+            a first-time camper or a seasoned adventurer, we&rsquo;ll help you
+            find the gear to unplug, explore, and rest easy outdoors.
+          </p>
         </div>
       </div>
       <section class="mission">
-        <div class="statement">
-          <p>We spend too much time these days indoors...sitting usually.</p>
-          <p>No wonder we are a mess!</p>
-          <p>
-            What we really need is to get outside...in fact SLEEP outside. Our
-            mission is to provide you with everything you need to do this
-            comfortably at an affordable price.
-          </p>
-        </div>
         <div id="category-grid">
           <a href="/product-list/?category=tents" title="Tents Category link"
             ><img
@@ -75,8 +76,11 @@
         </div>
       </section>
       <section class="newsletter-signup">
-        <h2>Subscribe to Our Newsletter</h2>
-        <form action="subscribe.php" method="POST">
+        <h2>Newsletter Signup Demo</h2>
+        <p class="newsletter-disclaimer">
+          This is a sample form only. Your email will not be saved or sent.
+        </p>
+        <form>
           <input
             type="email"
             id="email"
@@ -84,28 +88,42 @@
             placeholder="Your email address"
             required
           />
-          <button type="submit">Subscribe</button>
+          <button type="submit">Try Demo Signup</button>
         </form>
+        <p class="newsletter-status" role="status" aria-live="polite"></p>
       </section>
       <section class="products">
         <h2>Top Products</h2>
-        <div class="search-products">
-          <label>Search:</label>
-          <input type="text" placeholder="enter a brand or product name!" />
+        <div class="product-controls product-controls--search-only">
+          <label class="search-products">
+            <span>Search products</span>
+            <input
+              type="search"
+              placeholder="Search by brand or product name"
+            />
+          </label>
         </div>
         <ul class="product-list"></ul>
       </section>
-      <div id="myModal" class="modal">
-        
+      <div
+        id="myModal"
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="welcome-title"
+        hidden
+      >
         <div class="modal-content">
-          <span class="close">&times;</span>
-          <h2 class="slp-outside">Welcome to Sleep Outside!</h2>
+          <button class="close" type="button" aria-label="Close welcome message">
+            &times;
+          </button>
+          <h2 id="welcome-title" class="slp-outside">Welcome to Sleep Outside!</h2>
           <p class="outside">
             Sign up now and get a chance to win amazing prizes! <br />
             Be part of our community to access exclusive content, special
             offers, and the latest updates.
           </p>
-          <button type="submit" id="registerButton">Register Now</button>
+          <button type="button" id="registerButton">Register Now</button>
         </div>
       </div>
     </main>

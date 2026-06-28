@@ -2,55 +2,40 @@ import { getProductsByCategory } from "./externalServices.mjs";
 import { renderList } from "./utils.mjs";
 //This file defines a function productList that is responsible for rendering a list of products. It imports the getProductsByCategory function from an external service, defines a product card template, and exports the productList function.
 
-function searchList(container){
-    let i = 0;
-    const items = container.querySelectorAll('.product-card')
-    let elements = Array();
-    for(let i=0; i< items.length; i++){
-        const product = items[i]
-        const brand = product.querySelector('.card__brand').textContent.toLowerCase()
-        const name = product.querySelector('.card__name').textContent.toLowerCase()
-        elements.push({element: product, brand:brand , name:name});
-    }
-    const searchBar = document.querySelector('.search-products input');
-    searchBar.addEventListener('input', (e)=>{
-        const search = e.target.value.toLowerCase();
-        elements.forEach(product => {
-            if(product.brand.includes(search) || product.name.includes(search)){
-                product.element.classList.toggle('hide', false);
-            }
-            else product.element.classList.toggle('hide', true);
-        })
+function searchList(container) {
+  const elements = Array.from(container.querySelectorAll(".product-card")).map(
+    (product) => ({
+      element: product,
+      brand: product.querySelector(".card__brand").textContent.toLowerCase(),
+      name: product.querySelector(".card__name").textContent.toLowerCase(),
     })
+  );
+  const searchBar = document.querySelector(".search-products input");
+
+  searchBar.addEventListener("input", (event) => {
+    const search = event.target.value.toLowerCase();
+    elements.forEach((product) => {
+      const matches =
+        product.brand.includes(search) || product.name.includes(search);
+      product.element.classList.toggle("hide", !matches);
+    });
+  });
 }
 
 export default async function productList(selector, category, limit = 4) {
-    const data = await getProductsByCategory(category);
-    let items = [];
-    const path = window.location.pathname;
+  const data = await getProductsByCategory(category);
+  const path = window.location.pathname;
+  const isMainPage = path === "/index.html" || path === "/";
+  const availableProducts = data.filter(
+    (product) => product.Images?.PrimarySmall
+  );
+  const items = isMainPage
+    ? availableProducts.slice(0, limit)
+    : availableProducts;
 
-    const isMainPage = path === '/index.html' || path === '/';
-
-
-    for (let i = 0; i < data.length; i++) {
-        const imageBool = await fetch(data[i].Images.PrimarySmall).then(res => res.ok).catch(err => false);
-        // Limit the number of items only if it's the home page
-        if (imageBool && (isMainPage ? items.length < 4 : true)) {        // Add the image URLs to the item object
-            const itemWithImages = {
-                ...data[i],
-                imageUrls: {
-                    extraLarge: data[i].Images.PrimaryExtraLarge,
-                    large: data[i].Images.PrimaryLarge,
-                    medium: data[i].Images.PrimaryMedium,
-                    small: data[i].Images.PrimarySmall,
-                },
-            };
-            items.push(itemWithImages);
-    
-        }
-    }
-    renderList(productCardTemplate, selector, items);
-    searchList(selector);
+  renderList(productCardTemplate, selector, items);
+  searchList(selector);
+  return data;
 }
 
 function productCardTemplate(product) {
@@ -63,10 +48,13 @@ function productCardTemplate(product) {
     return `<li class="product-card">
             <a href="/product-pages/index.html?product=${product.Id}">
             <img
+                src="${product.Images.PrimaryMedium}"
                 srcset="${product.Images.PrimarySmall} 300w,
                         ${product.Images.PrimaryMedium} 500w,
                         ${product.Images.PrimaryLarge} 501w"
-                sizes="(max-width: 300px), (max-width: 500px), (min-width: 501px)"
+                sizes="(max-width: 600px) 100vw, 25vw"
+                loading="lazy"
+                decoding="async"
                 alt="Image of ${product.Name}"
             />
             <h3 class="card__brand">${product.Brand.Name}</h3>

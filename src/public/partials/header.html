@@ -4,9 +4,38 @@
     Sleep<span class="highlight">Outside</span></a
   >
 </div>
-<div class="cart">
-  <a href="/cart/index.html">
-    <img src="/images/backpack.svg" id="svg" alt="Cart Backpack Image" />
-  </a>
-  <span class="cart-count"></span>
+<div class="header-actions">
+  <div class="recent-orders">
+    <button
+      type="button"
+      class="recent-orders__trigger"
+      aria-expanded="false"
+      aria-controls="recent-orders-panel"
+    >
+      Recent Orders
+      <span class="recent-orders__count" hidden></span>
+    </button>
+    <section id="recent-orders-panel" class="recent-orders__panel" hidden>
+      <div class="recent-orders__heading">
+        <div>
+          <strong>Recent Demo Orders</strong>
+          <p>Saved only in this browser.</p>
+        </div>
+        <button type="button" class="recent-orders__close" aria-label="Close recent orders">
+          &times;
+        </button>
+      </div>
+      <div class="recent-orders__list"></div>
+      <button type="button" class="recent-orders__clear button--danger">
+        Clear History
+      </button>
+    </section>
+  </div>
+  <div class="cart">
+    <a href="/cart/index.html" aria-label="View shopping cart">
+      <span class="cart__label">Cart</span>
+      <img src="/images/backpack.svg" id="svg" alt="" />
+    </a>
+    <span class="cart-count"></span>
+  </div>
 </div>

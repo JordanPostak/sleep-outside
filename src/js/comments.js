@@ -1,44 +1,49 @@
-import { setLocalStorage, getLocalStorage } from "./utils.mjs";
+import { setLocalStorage, getLocalStorage, getParam } from "./utils.mjs";
 import { guid } from "./uid.js";
 
-let addCommentBtn = document.getElementById("addCommentBtn");
-let commentText = document.getElementById("comment-input");
+const addCommentButton = document.getElementById("addCommentBtn");
+const commentInput = document.getElementById("comment-input");
+const commentsContainer = document.getElementById("comments-container");
+const productId = getParam("product");
+const commentsStorageKey = `comments:${productId}`;
+let comments = getLocalStorage(commentsStorageKey) || [];
 
-addCommentBtn.onclick = function() {
-    addComment(); 
-    displayComments();
-    commentText.value = ""; //? Clears the text field.
-};
+function renderComments() {
+  commentsContainer.replaceChildren();
 
-function displayComments() {
-    let productComments = comments.map(comment => comment);
-    //? Add comments to localStorage.
-    setLocalStorage("comments", productComments);
-    // console.log(productComments);
+  if (comments.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.classList.add("comments-empty");
+    emptyMessage.textContent = "No comments yet. Start the conversation.";
+    commentsContainer.appendChild(emptyMessage);
+    return;
+  }
+
+  comments.forEach((comment) => {
+    const commentCard = document.createElement("article");
+    const commentAuthor = document.createElement("span");
+    const commentBody = document.createElement("p");
+
+    commentCard.classList.add("comment-item");
+    commentAuthor.classList.add("comment-item__author");
+    commentAuthor.textContent = `Camper ${comment.id.slice(0, 8)}`;
+    commentBody.textContent = comment.text;
+    commentCard.append(commentAuthor, commentBody);
+    commentsContainer.appendChild(commentCard);
+  });
 }
 
 function addComment() {
-    let newComment = {
-        id: guid(),
-        text: commentText.value
-    };
-    comments.unshift(newComment);
-    const maxComments = 10;
-    if(comments.length > maxComments) {
-        comments = comments.slice(0, maxComments);
-    }
-    return newComment;
+  const text = commentInput.value.trim();
+  if (!text) return;
+
+  comments.unshift({ id: guid(), text });
+  comments = comments.slice(0, 10);
+  setLocalStorage(commentsStorageKey, comments);
+  renderComments();
+  commentInput.value = "";
+  commentInput.focus();
 }
 
-//? Get comments from localStorage.
-let comments = getLocalStorage("comments") || [];
-// console.log(comments);
-for (let i = 0; i < comments.length; i++) {
-    let comment = comments[i];
-    let eachComment = document.createElement("p");
-    eachComment.innerHTML = `<div class="listDiv"><li class="commentsList">@:_${comment.id}:</li>
-    <li class="commentsList">${comment.text}</li></div>`;
-    const commentsContainer = document.getElementById("comments-container");
-    commentsContainer.append(eachComment);
-    // console.log(comment);
-}
+addCommentButton.addEventListener("click", addComment);
+renderComments();
